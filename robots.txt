@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://developer.zorix.it/updates/sitemap.xml
