@@ -48,7 +48,7 @@ def card(item):
         '<div class="meta"><time datetime="' + safe(item["publishedAt"]) + '">'
         + safe(date_of(item).strftime("%Y-%m-%d %H:%M")) + '</time><span>'
         + safe(item["category"]) + '</span></div><h2>' + safe(item["title"])
-        + '</h2><p>' + safe(item["summary"]) + '</p><span class="read">查看完整更新 ↗</span></a>'
+        + '</h2><p>' + safe(item["summary"]) + '</p><span class="read">Leggi l'aggiornamento ↗</span></a>'
     )
 
 
@@ -75,7 +75,7 @@ footer{border-top:1px solid var(--line);font-size:12px;color:#747984}footer .ins
 
 def document(title, description, canonical, body, extra_head=""):
     return (
-        '<!doctype html>\n<html lang="zh-CN"><head><meta charset="utf-8">'
+        '<!doctype html>\n<html lang="it"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
         '<meta name="theme-color" content="#ffffff"><title>' + safe(title)
         + '</title><meta name="description" content="' + safe(description) + '">'
@@ -84,9 +84,9 @@ def document(title, description, canonical, body, extra_head=""):
         '<link rel="alternate" type="application/rss+xml" title="Zorix RSS" href="/updates/rss.xml">'
         '<style>' + STYLE + '</style>' + extra_head + '</head><body>'
         '<header><div class="inside"><a class="logo" href="/"><img src="/assets/zorix-logo.svg" alt=""><span>Zorix Developers</span></a>'
-        '<nav><a href="/">首页</a><a href="/letter/">Letters</a><a href="/updates/" aria-current="page">最近更新</a></nav>'
+        '<nav><a href="/">Home</a><a href="/letter/">Letters</a><a href="/updates/" aria-current="page">Aggiornamenti</a></nav>'
         '</div></header>' + body
-        + '<footer><div class="inside"><span>© Zorix · 最近更新</span><span>support@zorix.it</span></div></footer>'
+        + '<footer><div class="inside"><span>© Zorix · Aggiornamenti</span><span>support@zorix.it</span></div></footer>'
         '</body></html>'
     )
 
@@ -103,28 +103,28 @@ def render(data):
 
     cards = "\n".join(card(it) for it in items)
     index_body = (
-        '<main><div class="eyebrow">Zorix / Latest updates</div><h1>Zorix 最近的更新</h1>'
-        '<p class="lead">Zorix 官方产品、模型、游戏及网站更新。页面由 GitHub 静态生成，不依赖浏览器实时加载。'
-        '每条更新都提供独立网页，另有 JSON 和 RSS 供 AI 或其他客户端读取。</p>'
-        '<div class="links"><a href="/data/updates.json">原始更新 JSON</a>'
+        '<main><div class="eyebrow">Zorix / Latest updates</div><h1>Ultimi aggiornamenti di Zorix</h1>'
+        '<p class="lead">Novità ufficiali su prodotti, modelli, giochi e sito Zorix. Le pagine sono generate staticamente e non richiedono JavaScript.'
+        'Ogni aggiornamento dispone di una pagina dedicata. I feed JSON e RSS sono leggibili anche dai sistemi di IA.</p>'
+        '<div class="links"><a href="/data/updates.json">Dati JSON</a>'
         '<a href="/updates/feed.json">JSON Feed</a><a href="/updates/rss.xml">RSS</a>'
-        '<a href="/llms.txt">AI 阅读指南</a></div><div class="feed">'
-        + (cards or '<p>暂无更新。</p>') + '</div></main>'
+        '<a href="/llms.txt">Guida per l'IA</a></div><div class="feed">'
+        + (cards or '<p>Nessun aggiornamento disponibile.</p>') + '</div></main>'
     )
     write("updates/index.html", document(
-        "Zorix 最近的更新 | Zorix Developers",
-        "Zorix 最近的更新：官方模型、产品、游戏和网站更新，支持静态页面、JSON Feed 和 RSS。",
+        "Ultimi aggiornamenti di Zorix | Zorix Developers",
+        "Ultimi aggiornamenti di Zorix：官方模型、产品、游戏和网站更新，支持静态页面、JSON Feed 和 RSS。",
         SITE + "/updates/", index_body,
-        '<meta property="og:type" content="website"><meta property="og:title" content="Zorix 最近的更新">'
+        '<meta property="og:type" content="website"><meta property="og:title" content="Ultimi aggiornamenti di Zorix">'
     ))
 
     feed = {
         "version": "https://jsonfeed.org/version/1.1",
-        "title": "Zorix 最近的更新",
+        "title": "Ultimi aggiornamenti di Zorix",
         "home_page_url": SITE + "/updates/",
         "feed_url": SITE + "/updates/feed.json",
-        "language": "zh-CN",
-        "description": "Zorix official public updates and changelogs.",
+        "language": "it-IT",
+        "description": "Aggiornamenti ufficiali e cronologia delle modifiche di Zorix.",
         "items": [
             {
                 **{"id": it["id"], "url": it["url"], "title": it["title"],
@@ -140,10 +140,10 @@ def render(data):
 
     rss = ET.Element("rss", {"version": "2.0"})
     channel = ET.SubElement(rss, "channel")
-    for key, value in [("title", "Zorix 最近的更新"),
+    for key, value in [("title", "Ultimi aggiornamenti di Zorix"),
                        ("link", SITE + "/updates/"),
-                       ("description", "Zorix official updates"),
-                       ("language", "zh-CN")]:
+                       ("description", "Aggiornamenti ufficiali di Zorix"),
+                       ("language", "it-IT")]:
         ET.SubElement(channel, key).text = value
     for it in items:
         node = ET.SubElement(channel, "item")
@@ -167,10 +167,10 @@ def render(data):
             "publisher": {"@type": "Organization", "name": "Zorix"},
             "articleBody": it["content"]
         }
-        source = ('<p class="source">相关链接：<a href="' + safe(it["sourceUrl"])
+        source = ('<p class="source">Link correlato:<a href="' + safe(it["sourceUrl"])
                   + '" rel="noopener noreferrer">' + safe(it["sourceUrl"]) + ' ↗</a></p>') if it.get("sourceUrl") else ""
         body = (
-            '<main class="post"><a class="back" href="/updates/">← 返回最近更新</a>'
+            '<main class="post"><a class="back" href="/updates/">← Torna agli aggiornamenti</a>'
             '<div class="meta"><time datetime="' + safe(it["publishedAt"]) + '">'
             + safe(date_of(it).strftime("%Y-%m-%d %H:%M")) + '</time><span>' + safe(it["category"])
             + '</span></div><h1>' + safe(it["title"]) + '</h1>'
@@ -178,7 +178,7 @@ def render(data):
             '<article class="post-body">' + body_html(it["content"]) + source + '</article></main>'
         )
         write("updates/" + it["id"] + "/index.html", document(
-            it["title"] + " | Zorix 最近的更新", it["summary"], it["url"], body,
+            it["title"] + " | Ultimi aggiornamenti di Zorix", it["summary"], it["url"], body,
             '<meta property="og:type" content="article"><script type="application/ld+json">'
             + json_for_script(schema) + '</script>'
         ))
@@ -209,14 +209,14 @@ def render(data):
             '<a class="zh-card" href="' + safe(it["url"]) + '">'
             '<div class="eyebrow">' + safe(date_of(it).strftime("%Y-%m-%d")) + " · " + safe(it["category"])
             + '</div><h3>' + safe(it["title"]) + '</h3><p>'
-            + safe(it["summary"]) + '</p><div class="go">阅读更新 →</div></a>'
+            + safe(it["summary"]) + '</p><div class="go">Leggi aggiornamento →</div></a>'
             for it in items[:3]
         )
         section = (
             START + '\n<section class="zh-section" id="zorix-recent-updates">'
-            '<div class="zh-section-head"><div><h2>Zorix 最近的更新</h2>'
-            '<p>Latest product, game and platform updates — static and AI-readable.</p></div>'
-            '<a class="zh-view" href="/updates/">查看全部更新 →</a></div>'
+            '<div class="zh-section-head"><div><h2>Ultimi aggiornamenti di Zorix</h2>'
+            '<p>Ultime novità su prodotti, giochi e piattaforma, consultabili anche dall’IA.</p></div>'
+            '<a class="zh-view" href="/updates/">Vedi tutti gli aggiornamenti →</a></div>'
             '<div class="zh-grid">' + latest + '</div></section>\n' + END
         )
         if START in home and END in home:
@@ -249,11 +249,12 @@ def main():
     run("git", "pull", "--ff-only", "origin", "main")
 
     print("\nZorix 更新发布工具（输入完成后自动提交并推送 GitHub）\n")
-    title = input("更新标题：").strip()
+    title = input("更新标题（请用意大利语填写）：").strip()
     if not title:
         raise SystemExit("标题不能为空")
-    category = input("分类 [产品/模型/游戏/网站/其他，默认 产品]：").strip() or "产品"
-    print("输入更新正文，可写多行。最后单独输入 END 再回车完成：")
+    category = input("分类 [Prodotti/Modelli/Giochi/Sito/Altro，默认 Prodotti]：").strip() or "Prodotti"
+    category = {"产品": "Prodotti", "模型": "Modelli", "游戏": "Giochi", "网站": "Sito", "其他": "Altro"}.get(category, category)
+    print("输入意大利语更新正文，可写多行。最后单独输入 END 再回车完成：")
     lines = []
     while True:
         try:
@@ -266,7 +267,7 @@ def main():
     body = "\n".join(lines).strip()
     if not body:
         raise SystemExit("更新正文不能为空")
-    summary = input("摘要 [直接回车自动生成]：").strip()
+    summary = input("意大利语摘要 [直接回车自动生成]：").strip()
     if not summary:
         summary = " ".join(body.split())[:150]
     source = input("相关链接（https://...，可直接回车跳过）：").strip()
