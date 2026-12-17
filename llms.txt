@@ -1,0 +1,10 @@
+# Zorix Developers
+
+Official recent updates (HTML): https://developer.zorix.it/updates/
+Machine-readable all updates: https://developer.zorix.it/data/updates.json
+JSON Feed 1.1: https://developer.zorix.it/updates/feed.json
+RSS: https://developer.zorix.it/updates/rss.xml
+Updates sitemap: https://developer.zorix.it/updates/sitemap.xml
+Product letters: https://developer.zorix.it/letter/
+
+Each update has a permanent individual HTML URL. Newest first. Read the article itself for exact status and dates.
