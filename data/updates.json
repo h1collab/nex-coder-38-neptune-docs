@@ -3,10 +3,10 @@
   "items": [
     {
       "id": "zorix-20261217-chat-safeguard-2",
-      "category": "产品",
-      "title": "Zorix Chat 布局优化，Zorix Safeguard 2 正式发布",
-      "summary": "Zorix Chat 已完成布局优化；Zorix Safeguard 2 正式发布。",
-      "content": "我们优化了 Zorix Chat 的界面布局，改善了整体排布和显示效果。\n\n同时，Zorix Safeguard 2 已正式发布。\n\n本次公告确认上述两项更新。Safeguard 2 的具体机制、功能范围和技术参数将在有进一步官方信息时说明。",
+      "category": "Prodotti",
+      "title": "Zorix Chat: layout ottimizzato e lancio ufficiale di Zorix Safeguard 2",
+      "summary": "Abbiamo migliorato il layout di Zorix Chat e rilasciato ufficialmente Zorix Safeguard 2.",
+      "content": "Abbiamo ottimizzato il layout dell'interfaccia di Zorix Chat, migliorando la disposizione degli elementi e la presentazione visiva.\n\nInoltre, Zorix Safeguard 2 è stato rilasciato ufficialmente.\n\nQuesto annuncio conferma i due aggiornamenti. I dettagli sul funzionamento, sulle funzionalità e sulle specifiche tecniche di Safeguard 2 saranno comunicati quando saranno disponibili ulteriori informazioni ufficiali.",
       "publishedAt": "2026-12-17T14:38:47+01:00",
       "url": "https://developer.zorix.it/updates/zorix-20261217-chat-safeguard-2/"
     }
