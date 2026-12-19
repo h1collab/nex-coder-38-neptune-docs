@@ -104,16 +104,16 @@ def render(data):
     cards = "\n".join(card(it) for it in items)
     index_body = (
         '<main><div class="eyebrow">Zorix / Latest updates</div><h1>Ultimi aggiornamenti di Zorix</h1>'
-        '<p class="lead">Novità ufficiali su prodotti, modelli, giochi e sito Zorix. Le pagine sono generate staticamente e non richiedono JavaScript.'
+        '<p class="lead">Novità ufficiali su prodotti, modelli, giochi e sito Zorix. Le pagine sono generate staticamente e non richiedono JavaScript. '
         'Ogni aggiornamento dispone di una pagina dedicata. I feed JSON e RSS sono leggibili anche dai sistemi di IA.</p>'
         '<div class="links"><a href="/data/updates.json">Dati JSON</a>'
         '<a href="/updates/feed.json">JSON Feed</a><a href="/updates/rss.xml">RSS</a>'
-        '<a href="/llms.txt">Guida per l'IA</a></div><div class="feed">'
+        '<a href="/llms.txt">Guida per l\'IA</a></div><div class="feed">'
         + (cards or '<p>Nessun aggiornamento disponibile.</p>') + '</div></main>'
     )
     write("updates/index.html", document(
         "Ultimi aggiornamenti di Zorix | Zorix Developers",
-        "Ultimi aggiornamenti di Zorix：官方模型、产品、游戏和网站更新，支持静态页面、JSON Feed 和 RSS。",
+        "Ultime notizie ufficiali su prodotti, modelli, giochi e sito Zorix, con pagine statiche, JSON Feed e RSS.",
         SITE + "/updates/", index_body,
         '<meta property="og:type" content="website"><meta property="og:title" content="Ultimi aggiornamenti di Zorix">'
     ))
@@ -192,14 +192,14 @@ def render(data):
     write("updates/sitemap.xml", '<?xml version="1.0" encoding="utf-8"?>\n' + ET.tostring(sitemap, encoding="unicode"))
 
     write("llms.txt", "# Zorix Developers\n\n"
-          "Official recent updates (HTML): " + SITE + "/updates/\n"
-          "Machine-readable all updates: " + SITE + "/data/updates.json\n"
+          "Aggiornamenti ufficiali (HTML): " + SITE + "/updates/\n"
+          "Tutti gli aggiornamenti in JSON: " + SITE + "/data/updates.json\n"
           "JSON Feed 1.1: " + SITE + "/updates/feed.json\n"
           "RSS: " + SITE + "/updates/rss.xml\n"
-          "Updates sitemap: " + SITE + "/updates/sitemap.xml\n"
-          "Product letters: " + SITE + "/letter/\n\n"
-          "Each update has a permanent individual HTML URL. "
-          "Newest first. Read the article itself for exact status and dates.\n")
+          "Sitemap degli aggiornamenti: " + SITE + "/updates/sitemap.xml\n"
+          "Lettere ufficiali: " + SITE + "/letter/\n\n"
+          "Ogni aggiornamento ha un URL HTML permanente. "
+          "Ordine dal più recente. Per stato e date, consultare l’articolo originale.\n")
     write("robots.txt", "User-agent: *\nAllow: /\nSitemap: " + SITE + "/updates/sitemap.xml\n")
 
     home_file = ROOT / "index.html"
@@ -226,7 +226,7 @@ def render(data):
         elif '<section class="zh-callout">' in home:
             home = home.replace('<section class="zh-callout">', section + '\n<section class="zh-callout">', 1)
         else:
-            raise SystemExit("首页无法找到可插入的位置，请检查 index.html。")
+            raise SystemExit("Non riesco a trovare il punto di inserimento in index.html.")
         write("index.html", home)
 
 
@@ -248,13 +248,13 @@ def main():
         raise SystemExit("仓库已有未提交修改。请先处理 git status，避免覆盖本地文件。")
     run("git", "pull", "--ff-only", "origin", "main")
 
-    print("\nZorix 更新发布工具（输入完成后自动提交并推送 GitHub）\n")
-    title = input("更新标题（请用意大利语填写）：").strip()
+    print("\nPubblica un aggiornamento Zorix (commit e push automatici su GitHub)\n")
+    title = input("Titolo (in italiano): ").strip()
     if not title:
         raise SystemExit("标题不能为空")
-    category = input("分类 [Prodotti/Modelli/Giochi/Sito/Altro，默认 Prodotti]：").strip() or "Prodotti"
+    category = input("Categoria [Prodotti/Modelli/Giochi/Sito/Altro; predefinita Prodotti]: ").strip() or "Prodotti"
     category = {"产品": "Prodotti", "模型": "Modelli", "游戏": "Giochi", "网站": "Sito", "其他": "Altro"}.get(category, category)
-    print("输入意大利语更新正文，可写多行。最后单独输入 END 再回车完成：")
+    print("Testo (in italiano, più righe). Scrivi END su una riga separata per concludere:")
     lines = []
     while True:
         try:
@@ -267,10 +267,10 @@ def main():
     body = "\n".join(lines).strip()
     if not body:
         raise SystemExit("更新正文不能为空")
-    summary = input("意大利语摘要 [直接回车自动生成]：").strip()
+    summary = input("Riepilogo [Invio per generarlo automaticamente]: ").strip()
     if not summary:
         summary = " ".join(body.split())[:150]
-    source = input("相关链接（https://...，可直接回车跳过）：").strip()
+    source = input("Link correlato (https://..., Invio per saltare): ").strip()
     if source and not source.startswith("https://"):
         raise SystemExit("相关链接必须是 https:// 开头")
 
