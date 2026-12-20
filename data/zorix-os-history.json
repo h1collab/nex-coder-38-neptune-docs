@@ -1,0 +1,642 @@
+{
+  "schemaVersion": 1,
+  "product": "ZORIX OS",
+  "asOf": "2026-12-20",
+  "language": "it",
+  "release": {
+    "os": "0.63",
+    "browser": "0.03",
+    "status": "Anteprima per sviluppatori",
+    "osName": "Application Manager Alpha",
+    "browserName": "ZWE CSS Alpha"
+  },
+  "eras": [
+    "",
+    "Le origini · dal BIOS al desktop",
+    "ZORIX Glass · tipografia e interazioni",
+    "Kernel · memoria e processi a 64 bit",
+    "Workspace · multitasking e infrastruttura",
+    "SDK · applicazioni native e pacchetti ZAPP"
+  ],
+  "validation": {
+    "early": "Le versioni 0.1–0.4 hanno prove di avvio QEMU. La maggioranza delle versioni 0.5–0.40 dispone soprattutto di test host e controlli di immagini statiche; non si tratta di avvii reali verificati per ogni rilascio.",
+    "v86": "Le versioni 0.41–0.47 hanno test v86; per la linea x86-64 sono documentate verifiche QEMU secondo le note di ogni versione.",
+    "limitations": "ZORIX OS 0.63 è un'anteprima per sviluppatori, non un sistema d'uso quotidiano né un layer di compatibilità con macOS o Windows. La grafica è composta via CPU, non via GPU.",
+    "os063": "Il manager 0.63 è offline, gestito da Terminal, con un solo slot installabile. Non include interfaccia grafica, store, import ZIP arbitrario, firma dei publisher o migrazione generica dei salvataggi.",
+    "browser003": "Il Browser 0.03 è un prodotto indipendente: HTML/CSS Alpha offline, senza rete, JavaScript, Flexbox, Grid o animazioni."
+  },
+  "roadmap": [
+    {
+      "version": "0.64",
+      "title": "Finestre native multiple",
+      "detail": "Due processi grafici ELF separati in finestre affiancate, con focus, input e recupero isolamento da verificare."
+    },
+    {
+      "version": "0.65",
+      "title": "Glass UI Kit",
+      "detail": "Componenti grafici riutilizzabili pianificati, non ancora consegnati."
+    },
+    {
+      "version": "0.66",
+      "title": "Permessi e firme dei publisher",
+      "detail": "Sistema di autorizzazioni e identità del software in programma."
+    },
+    {
+      "version": "0.67",
+      "title": "Rete",
+      "detail": "Funzionalità di rete pianificate; nessun supporto rete attuale implicito."
+    },
+    {
+      "version": "0.68",
+      "title": "Studio",
+      "detail": "Ambiente Studio pianificato."
+    },
+    {
+      "version": "0.69",
+      "title": "Toolchain nativa",
+      "detail": "Strumenti di sviluppo nativi pianificati."
+    },
+    {
+      "version": "0.70",
+      "title": "Sviluppo dentro ZORIX OS",
+      "detail": "Obiettivo: scrivere, compilare, installare ed eseguire all'interno del sistema; Store Alpha pianificato."
+    }
+  ],
+  "os": [
+    {
+      "version": "0.1",
+      "slug": "0-1",
+      "title": "Il primo BOOT OK",
+      "summary": "Avvio BIOS proprietario e kernel x86 a 32 bit in modalità protetta; il messaggio BOOT OK è verificato in QEMU.",
+      "notes_zh": "自研 BIOS 启动扇区和 x86 内核，进入 32 位保护模式；QEMU + SeaBIOS 在 VGA 和串口输出 BOOT OK。还没有调度、输入或桌面。",
+      "era": 1
+    },
+    {
+      "version": "0.2",
+      "slug": "0-2",
+      "title": "Nasce il desktop",
+      "summary": "Primo desktop grafico nativo con mouse PS/2, Dock, finestre e input da tastiera; nessun isolamento delle applicazioni.",
+      "notes_zh": "首版原生图形桌面。QEMU 验证 PS/2 鼠标、Dock、打开文档、拖窗和终端键盘输入；没有应用隔离，内置只读文档不是文件系统。",
+      "era": 1
+    },
+    {
+      "version": "0.3",
+      "slug": "0-3",
+      "title": "Note che sopravvivono al riavvio",
+      "summary": "Persistenza di Notes su disco virtuale con due copie, lettura dopo avvio a freddo e recupero dopo la corruzione della copia recente.",
+      "notes_zh": "Notes 接入专用虚拟数据盘；双副本保存、冷启读回、最新副本损坏后回退，拒写无法识别的卷。",
+      "era": 1
+    },
+    {
+      "version": "0.4",
+      "slug": "0-4",
+      "title": "Preferenze persistenti",
+      "summary": "Tema chiaro o scuro, sfondo e velocità del mouse selezionabili; le impostazioni restano salvate dopo il riavvio.",
+      "notes_zh": "原生设置支持即时切换浅/深色、壁纸及三档鼠标速度；重启保留设置，旧版笔记可直接读回。当前仓库早期源码基线来自这一版归档。",
+      "era": 1
+    },
+    {
+      "version": "0.5",
+      "slug": "0-5",
+      "title": "Una pila di finestre",
+      "summary": "Le app integrate condividono un sistema di sovrapposizione, focus, trascinamento, minimizzazione e cambio finestra.",
+      "notes_zh": "内置应用共用窗口栈：叠放、聚焦、拖动、最小化/恢复、最大化和键盘切换。",
+      "era": 1
+    },
+    {
+      "version": "0.6",
+      "slug": "0-6",
+      "title": "Finestre più ordinate",
+      "summary": "Posizionamento sfalsato delle finestre e Dock con etichette leggibili e indicatori di esecuzione.",
+      "notes_zh": "窗口错位排列，保留可点击标题；Dock 对齐并有文字与运行状态。",
+      "era": 1
+    },
+    {
+      "version": "0.7",
+      "slug": "0-7",
+      "title": "Testi più nitidi",
+      "summary": "Antialiasing dei caratteri e rifinitura di impostazioni, stato e icone del Dock.",
+      "notes_zh": "抗锯齿字体、字形覆盖率、亚像素边角；重排设置分组、状态行与 Dock 图标。",
+      "era": 1
+    },
+    {
+      "version": "0.8",
+      "slug": "0-8",
+      "title": "Identità visiva originale",
+      "summary": "Sfondo a piuma originale, collegamenti sul desktop, menu superiore e schede di stato semitrasparenti.",
+      "notes_zh": "原创羽毛壁纸、左侧快捷方式、顶部菜单和半透明状态卡。未加入假网络和假天气。",
+      "era": 1
+    },
+    {
+      "version": "0.9",
+      "slug": "0-9",
+      "title": "Tre risoluzioni native",
+      "summary": "Rilevamento VBE e fallback tra 1280×1024, 1024×768 e 800×600 senza semplice stiramento dell’immagine.",
+      "notes_zh": "1280×1024、1024×768、800×600 的原生 VBE 探测与回退；并非把低分辨率桌面拉伸。",
+      "era": 1
+    },
+    {
+      "version": "0.10",
+      "slug": "0-10",
+      "title": "Files diventa operativo",
+      "summary": "Creazione, apertura, salvataggio e rinomina di quattro testi brevi indipendenti, con registrazioni ridondanti.",
+      "notes_zh": "Files 支持四份独立短文本的创建、打开、保存、重命名，并有双副本记录。",
+      "era": 1
+    },
+    {
+      "version": "0.11",
+      "slug": "0-11",
+      "title": "Cestino persistente",
+      "summary": "Cestino con ripristino, conferma di eliminazione definitiva e riutilizzo degli slot liberati.",
+      "notes_zh": "持久废纸篓、恢复、确认永久删除及空槽复用。",
+      "era": 1
+    },
+    {
+      "version": "0.12",
+      "slug": "0-12",
+      "title": "Files a tre colonne",
+      "summary": "Selezione distinta dall’apertura, dettagli dedicati e informazioni su contenuto e stato di salvataggio.",
+      "notes_zh": "Files 三栏：单击只选中、独立详情与显式打开，显示名称、字符数、首行及保存状态。",
+      "era": 1
+    },
+    {
+      "version": "0.13",
+      "slug": "0-13",
+      "title": "Un set di icone originale",
+      "summary": "Otto icone vettoriali riutilizzate in desktop, Dock, elenco file e barra laterale.",
+      "notes_zh": "八枚原创矢量图标，在桌面、Dock、文件列表、侧栏复用。",
+      "era": 1
+    },
+    {
+      "version": "0.14",
+      "slug": "0-14",
+      "title": "La piuma prismatica ZORIX",
+      "summary": "Il simbolo ZORIX diventa una piuma prismatica in tre parti, disegnata con geometrie native.",
+      "notes_zh": "ZORIX 标志换成三段棱光羽；原生几何实现，并导出 40 px／512 px 等图标资源。",
+      "era": 1
+    },
+    {
+      "version": "0.15",
+      "slug": "0-15",
+      "title": "Terminal con cronologia",
+      "summary": "Cronologia, scorrimento, editing e comandi diagnostici; non esegue ancora ELF esterni.",
+      "notes_zh": "Terminal 加入历史、回看、编辑及诊断命令；当时不能执行外部 ELF。",
+      "era": 1
+    },
+    {
+      "version": "0.16",
+      "slug": "0-16",
+      "title": "Input del Terminal in basso",
+      "summary": "Area di digitazione e scorciatoie fissate in basso, con barra di scorrimento cliccabile e funzione Latest.",
+      "notes_zh": "终端输入区和快捷键固定到底部，状态在上，增加可点滚动轨和 Latest。",
+      "era": 1
+    },
+    {
+      "version": "0.17",
+      "slug": "0-17",
+      "title": "Un linguaggio visivo coerente",
+      "summary": "Menu, barre dei titoli, Impostazioni, dettagli dei file e schermata Informazioni adottano uno stile unificato.",
+      "notes_zh": "统一菜单栏、标题栏、设置、文件详情与关于页；增加光标局部刷新。",
+      "era": 2
+    },
+    {
+      "version": "0.18",
+      "slug": "0-18",
+      "title": "Il primo ZORIX Glass",
+      "summary": "Desktop essenziale, menu utilizzabili, Dock in vetro, tooltip e ombre più morbide.",
+      "notes_zh": "更干净的桌面、可操作菜单、窄玻璃 Dock 与 Hover 名称、柔和阴影、原创壁纸。",
+      "era": 2
+    },
+    {
+      "version": "0.19",
+      "slug": "0-19",
+      "title": "Tipografia DM Sans",
+      "summary": "Layout e gestione del testo in DM Sans, lasciando al Terminal il carattere monospaziato.",
+      "notes_zh": "UI 使用 DM Sans，重新处理字符宽度、换行和截断；终端保留等宽字体。",
+      "era": 2
+    },
+    {
+      "version": "0.20",
+      "slug": "0-20",
+      "title": "Puntatori nativi",
+      "summary": "Frecce, cursore I-beam e puntatore di spostamento antialias; inserimento tramite clic nel Terminal.",
+      "notes_zh": "原生抗锯齿箭头、I-beam 和移动光标；Terminal 可点击定位插入点。",
+      "era": 2
+    },
+    {
+      "version": "0.21",
+      "slug": "0-21",
+      "title": "Puntatore regolabile",
+      "summary": "Dimensione standard o 150%, salvata indipendentemente dalla velocità del mouse.",
+      "notes_zh": "标准/150% 大指针可保存，大小与速度独立，热点不偏移。",
+      "era": 2
+    },
+    {
+      "version": "0.22",
+      "slug": "0-22",
+      "title": "Materiali e sfondi",
+      "summary": "Cache sfocata della carta da parati, materiali chiari e scuri e aree contenuto opache nelle impostazioni.",
+      "notes_zh": "设置侧栏新增壁纸磨砂缓存、浅深材质与不透明内容区。",
+      "era": 2
+    },
+    {
+      "version": "0.23",
+      "slug": "0-23",
+      "title": "Impostazioni ricercabili",
+      "summary": "Nuove impostazioni con ricerca per categoria e navigazione da tastiera; la validazione documentata è soprattutto host.",
+      "notes_zh": "重做设置，加入分类搜索、键盘跳转；这版历史记录只有宿主验证，另准备了客体脚本。",
+      "era": 2
+    },
+    {
+      "version": "0.24",
+      "slug": "0-24",
+      "title": "Glass più leggero",
+      "summary": "Eliminate cornici pesanti e blocchi di colore; migliorate trasparenze e miniature aspetto.",
+      "notes_zh": "移除侧栏生硬内框和色块，改进玻璃混合及外观缩略图。",
+      "era": 2
+    },
+    {
+      "version": "0.25",
+      "slug": "0-25",
+      "title": "Inter nel sistema",
+      "summary": "La tipografia passa a Inter per una densità più uniforme di menu e impostazioni.",
+      "notes_zh": "UI 从 DM Sans 改用 Inter，菜单和设置的字号及密度更接近系统界面。",
+      "era": 2
+    },
+    {
+      "version": "0.26",
+      "slug": "0-26",
+      "title": "Test sperimentale dei glifi",
+      "summary": "Consegna personale di glifi SF Pro per test, senza font OTF originali né licenza pubblica di distribuzione.",
+      "notes_zh": "记录中有一轮 SF Pro 字形个人交付测试，未包含原始 OTF；不要把它写成项目拥有字体或已获公开分发许可。",
+      "era": 2
+    },
+    {
+      "version": "0.27",
+      "slug": "0-27",
+      "title": "Calcolatrice e monitor",
+      "summary": "Due vere applicazioni integrate per calcoli interi e monitoraggio del sistema, con sei voci nel Dock.",
+      "notes_zh": "六个 Dock 入口，加入实际可运行的整数计算器及系统监视器，十枚分层图标。",
+      "era": 2
+    },
+    {
+      "version": "0.28",
+      "slug": "0-28",
+      "title": "Rifrazione più delicata",
+      "summary": "Materiali di vetro più sottili, riflessi leggeri e controlli più precisi nella calcolatrice.",
+      "notes_zh": "软件浅折射、较柔和高光，窄圆键计算器及更像系统组件的资源表。",
+      "era": 2
+    },
+    {
+      "version": "0.29",
+      "slug": "0-29",
+      "title": "Dieci icone ridisegnate",
+      "summary": "Rivisitazione grafica delle dieci icone applicazione, senza modifiche alla logica delle app.",
+      "notes_zh": "全部十枚应用图标重绘，更新 40/512 px 导出，应用逻辑不变。",
+      "era": 2
+    },
+    {
+      "version": "0.30",
+      "slug": "0-30",
+      "title": "Dock raggruppato",
+      "summary": "Dock organizzato in gruppi e finestre Calcolatrice/Monitor affiancate nelle risoluzioni supportate.",
+      "notes_zh": "Dock 分组，计算器和监视器默认并排，多种分辨率下不遮挡 Dock。",
+      "era": 2
+    },
+    {
+      "version": "0.31",
+      "slug": "0-31",
+      "title": "Icone di vetro più coerenti",
+      "summary": "Riflessi diagonali, trasparenze e forme piene sono unificati nelle icone.",
+      "notes_zh": "统一玻璃图标的透色内层、细斜光和实心符号，提高几何精度。",
+      "era": 2
+    },
+    {
+      "version": "0.32",
+      "slug": "0-32",
+      "title": "Ogni icona ha la propria forma",
+      "summary": "Scompaiono le basi identiche: ogni applicazione adotta un profilo autonomo, con bordi in vetro più sottili.",
+      "notes_zh": "拆掉统一底托，各应用各自成形，玻璃边变薄。",
+      "era": 2
+    },
+    {
+      "version": "0.33",
+      "slug": "0-33",
+      "title": "Files, Terminal e Settings rinnovati",
+      "summary": "Nuovi dettagli per le tre icone centrali, confrontati visivamente con gli altri elementi del Dock.",
+      "notes_zh": "集中重做 Files、Terminal、Settings 三枚图标；其余 Dock 槽做同场景像素对照。",
+      "era": 2
+    },
+    {
+      "version": "0.34",
+      "slug": "0-34",
+      "title": "Terminal dal look essenziale",
+      "summary": "Icona Terminal su fondo antracite e barra titolo blu pesante rimossa.",
+      "notes_zh": "重绘炭黑背景、亮提示符的 Terminal 图标，并取消终端厚蓝标题条。",
+      "era": 2
+    },
+    {
+      "version": "0.35",
+      "slug": "0-35",
+      "title": "Una famiglia di icone coerente",
+      "summary": "Ridisegnate nove icone non Terminal, conservando il simbolo Terminal già confermato.",
+      "notes_zh": "重绘九枚非 Terminal 图标，统一圆角轮廓；保留已确认的终端图标。",
+      "era": 2
+    },
+    {
+      "version": "0.36",
+      "slug": "0-36",
+      "title": "Riduci trasparenza",
+      "summary": "Nuova preferenza indipendente per ridurre la trasparenza, salvata con compatibilità al formato precedente.",
+      "notes_zh": "新增「减少透明度」，独立于壁纸和主题，通过旧格式兼容保存设置。",
+      "era": 2
+    },
+    {
+      "version": "0.37",
+      "slug": "0-37",
+      "title": "Dock che reagisce allo sfondo",
+      "summary": "Il Dock usa la cache sfocata dello sfondo per simulare una rifrazione software.",
+      "notes_zh": "Dock 读取壁纸磨砂缓存并近似折射；设置侧栏过渡更柔和。",
+      "era": 2
+    },
+    {
+      "version": "0.38",
+      "slug": "0-38",
+      "title": "Rifrazione a tutto bordo",
+      "summary": "Rifrazione su quattro lati del Dock, senza spostare il centro e con base leggermente scurita.",
+      "notes_zh": "Dock 四周双向折射、中央不偏移、下沿收暗。",
+      "era": 2
+    },
+    {
+      "version": "0.39",
+      "slug": "0-39",
+      "title": "Angoli antialias del vetro",
+      "summary": "Copertura 4×4 condivisa per angoli arrotondati sia trasparenti sia opachi.",
+      "notes_zh": "玻璃圆角采用共享的 4×4 覆盖抗锯齿，支持透明和实色两条路径。",
+      "era": 2
+    },
+    {
+      "version": "0.40",
+      "slug": "0-40",
+      "title": "Ingrandimento del Dock",
+      "summary": "Quattro passaggi da 44 a 56 px e aggiornamento limitato alla zona del Dock in questa interazione.",
+      "notes_zh": "Dock 悬停四步放大（44→56 px），只提交 452×96 区域；其他操作当时仍走完整合成。",
+      "era": 2
+    },
+    {
+      "version": "0.41",
+      "slug": "0-41",
+      "title": "Tooltip e Terminal più solidi",
+      "summary": "Tooltip indipendenti, indicatori di attività e Terminal con ASCII esteso, viewport e ritorno a capo; verifiche v86.",
+      "notes_zh": "深色独立 Tooltip、运行点、Dock 软阴影；等宽终端支持 120 ASCII 字符、稳定横向视口和长输出换行。后来用 v86 的实际键盘输入验证三档画布：终端键入和像素区域一致。",
+      "era": 2
+    },
+    {
+      "version": "0.42",
+      "slug": "0-42",
+      "title": "Desktop Full HD",
+      "summary": "Supporto nativo 1920×1080 con profondità 24/32 bit e fallback, verificato con v86.",
+      "notes_zh": "新增 1920×1080，支持 32/24 位画面探测及旧分辨率回退；加宽窗口与 Files/Settings 并排。实际 v86 客体测试覆盖 1080p 两种色深。",
+      "era": 2
+    },
+    {
+      "version": "0.43",
+      "slug": "0-43",
+      "title": "Gestione delle pagine fisiche",
+      "summary": "Allocator basato su E820, pagine da 4 KiB e heap kernel rilasciabile; avvio v86 testato su 32/64 MiB.",
+      "notes_zh": "E820 物理页管理、4 KiB 页、64 KiB 可释放/合并内核堆；v86 验证 32/64 MiB 启动，16 MiB 按设计拒绝。",
+      "era": 3
+    },
+    {
+      "version": "0.44",
+      "slug": "0-44",
+      "title": "Paging x86 a due livelli",
+      "summary": "Mappature di RAM e framebuffer, alias temporanei e diagnostica reale dei page fault.",
+      "notes_zh": "x86-32 两级分页，识别 RAM 和 VBE 显存，支持临时别名、撤销及页故障串口诊断；v86 触发真正的 #PF。",
+      "era": 3
+    },
+    {
+      "version": "0.45",
+      "slug": "0-45",
+      "title": "Gestione delle eccezioni",
+      "summary": "32 ingressi di eccezione, log seriale e schermata Panic; il doppio fault è stato verificato in QEMU.",
+      "notes_zh": "32 个异常入口、串口寄存器日志、Panic 界面和双故障应急栈；异常夹具单独构建。32 位嵌套 #GP→#DF 后在 QEMU 补验，未实现磁盘崩溃日志。",
+      "era": 3
+    },
+    {
+      "version": "0.46",
+      "slug": "0-46",
+      "title": "Scheduling preemptive",
+      "summary": "IRQ0, stack kernel indipendenti e alternanza di attività anche senza cessione volontaria della CPU.",
+      "notes_zh": "PIT/PIC IRQ0、独立内核栈、可抢占轮询、空闲 HLT 和 `sched` 统计；v86 验证不主动让出 CPU 的任务可轮流执行。",
+      "era": 3
+    },
+    {
+      "version": "0.47",
+      "slug": "0-47",
+      "title": "Ciclo di vita dei task",
+      "summary": "Identificativi TID, stati di task, stack recuperabili, contesto x87/SSE e monitor live F7.",
+      "notes_zh": "TID、任务状态/睡眠/回收、8 KiB 可回收内核栈和保护页、x87/SSE 上下文、F7 实时监视。验证 72 个短任务及抢占任务退出并回收。",
+      "era": 3
+    },
+    {
+      "version": "0.48",
+      "slug": "0-48",
+      "title": "Primo sistema x86-64",
+      "summary": "Immagine BIOS x86-64 indipendente, long mode e codice C a 64 bit testati in QEMU, mantenendo l’immagine a 32 bit.",
+      "notes_zh": "独立自研 x86-64 BIOS 镜像，QEMU 实测长模式及 64 位 C；有/无 NX 的启动路径验收，旧 CPU 按设计拒绝；保留 0.47 32 位镜像。",
+      "era": 3
+    },
+    {
+      "version": "0.49",
+      "slug": "0-49",
+      "title": "Memoria virtuale a 64 bit",
+      "summary": "Allocazione fisica E820 e paginazione dinamica a quattro livelli, con test e rollback in QEMU.",
+      "notes_zh": "64 位 E820 实页分配、动态四级页表、4 KiB 映射/别名/撤销/空表回收；QEMU 验证 64 MiB、512 MiB、2 GiB 及失败回滚。",
+      "era": 3
+    },
+    {
+      "version": "0.50",
+      "slug": "0-50",
+      "title": "Il desktop torna a 64 bit",
+      "summary": "Desktop nativo 1080p e scheduling preemptive a 64 bit, input PS/2 e Notes persistenti; ancora Ring 0 e monocore.",
+      "notes_zh": "恢复 64 位 1080p 原生桌面与抢占任务，PS/2 实际输入；Notes 冷重启保留；x87/XMM 与 64 位 #DF IST 验收通过。仍是单核 Ring 0 桌面阶段。",
+      "era": 3
+    },
+    {
+      "version": "0.51",
+      "slug": "0-51",
+      "title": "Test oltre i 4 GiB",
+      "summary": "Lettura, rimappatura e rilascio di pagine fisiche sopra 4 GiB in due configurazioni QEMU da 6 GiB.",
+      "notes_zh": "两种不同高低地址布局的 6 GiB QEMU 验收：分配、读写、重映射并回收 4 GiB 以上的物理页。不是全 RAM 压测或真机上限。",
+      "era": 3
+    },
+    {
+      "version": "0.52",
+      "slug": "0-52",
+      "title": "Primi processi Ring 3",
+      "summary": "Sonda interna in Ring 3, pagine RX/RW-NX, guard page, stack dedicato e ABI minima di syscall.",
+      "notes_zh": "内建 Ring 3 探针、独立 RX/RW-NX 页、保护页、专用入口栈与最小系统调用 ABI；尚不加载外部程序。",
+      "era": 3
+    },
+    {
+      "version": "0.53",
+      "slug": "0-53",
+      "title": "Avvio di ELF64 esterni",
+      "summary": "Caricamento di app ELF64 statiche da disco IDE separato; il desktop sopravvive a errori e timeout.",
+      "notes_zh": "从独立 IDE 应用盘执行静态 ELF64；拒绝不合规镜像，应用异常或超时后回到桌面，下一程序仍可启动。当时仍为共享地址空间与限时槽。",
+      "era": 3
+    },
+    {
+      "version": "0.54",
+      "slug": "0-54",
+      "title": "Isolamento per processo",
+      "summary": "PID e page table private per processi utente; errori di una app non interrompono le altre né il desktop.",
+      "notes_zh": "独立 PID、私有四级用户页表、CR3 抢占切换。QMP 验证两个进程相同虚拟地址对应不同物理页；用户态异常只终止对应进程，其他应用和桌面继续，回收后空闲页恢复。",
+      "era": 3
+    },
+    {
+      "version": "0.54.1",
+      "slug": "0-54-1",
+      "title": "Workspace responsivo",
+      "summary": "Menu, Dock e vincoli delle finestre condividono lo stesso workspace adattivo.",
+      "notes_zh": "菜单、Dock、窗口约束及拖动/最大化/还原共用一个响应式工作区。",
+      "era": 4
+    },
+    {
+      "version": "0.54.2",
+      "slug": "0-54-2",
+      "title": "Dock e menu da tastiera",
+      "summary": "Dock con movimento tra icone vicine e tooltip ritardati; menu navigabili con F10 e frecce.",
+      "notes_zh": "Dock 邻位联动、按压、延迟 Tooltip、焦点和最小化状态；顶部菜单支持 F10、方向键、Enter 和 Esc。",
+      "era": 4
+    },
+    {
+      "version": "0.54.3",
+      "slug": "0-54-3",
+      "title": "Aggancio delle finestre",
+      "summary": "Snap a metà schermo, quattro angoli e massimizzazione dal bordo superiore, con anteprima e annullamento.",
+      "notes_zh": "半屏与四角吸附、顶边最大化；拖动时预览，松手提交，Esc 取消，支持恢复原尺寸。",
+      "era": 4
+    },
+    {
+      "version": "0.54.4",
+      "slug": "0-54-4",
+      "title": "Sei app, un layout",
+      "summary": "Le sei app di sistema adottano layout coerenti, anche su canvas ridotto a 800×600.",
+      "notes_zh": "六个系统应用统一布局；800×600 下 Files/Settings 可半屏操作，保留核心控件。",
+      "era": 4
+    },
+    {
+      "version": "0.54.5",
+      "slug": "0-54-5",
+      "title": "Glass con scala reale",
+      "summary": "Scale 100/125/150%, disegno a pixel fisici e input coerente; test QEMU su schermi piccoli e riavvio.",
+      "notes_zh": "Glass 一阶段收尾：100/125/150% 缩放，图标及字体按真实设备像素绘制，统一鼠标命中；QEMU 复测缩放、冷启和小屏回退。同场景光标更新写入像素 727→398，耗时接近，不能宣称整体 FPS 加速。",
+      "era": 4
+    },
+    {
+      "version": "0.55",
+      "slug": "0-55",
+      "title": "IPC minimo",
+      "summary": "Code bidirezionali tra applicazioni abbinate, con verifiche PING/PONG, attesa, risveglio e pulizia.",
+      "notes_zh": "最小 IPC：由加载器配对应用，双向队列每方向两条、每条 64 B；验证顺序、PING/PONG、等待/唤醒和对端退出清理。",
+      "era": 4
+    },
+    {
+      "version": "0.56",
+      "slug": "0-56",
+      "title": "File system virtuale in sola lettura",
+      "summary": "VFS in sola lettura per file di sistema e snapshot di Notes salvati, con descrittori per processo.",
+      "notes_zh": "只读 VFS 提供系统文件及旧便笺已保存快照；每进程 fd，用户态范围受限。废纸篓与未保存稿不会被当成已提交文件；无通用写入、动态挂载。",
+      "era": 4
+    },
+    {
+      "version": "0.57",
+      "slug": "0-57",
+      "title": "SMP di base",
+      "summary": "Attivazione di 2/4 vCPU, stack AP e IPI mirati; app utente ancora su BSP e nessun scheduler generale multicore.",
+      "notes_zh": "基础 SMP：2/4 vCPU 全上线，6 vCPU 的测试配置最多启用 4 个；AP 独立栈、定向 IPI 和固定内核任务。普通用户应用仍在 BSP，未做通用跨核调度及 TLB 同步。",
+      "era": 4
+    },
+    {
+      "version": "0.58",
+      "slug": "0-58",
+      "title": "Hello Zorix: finestra Ring 3",
+      "summary": "App C/ELF64 separata, con finestra e input tramite API grafica pubblica; testata in QEMU.",
+      "notes_zh": "**Hello Zorix** 是单独编译的 Ring 3 C/ELF64，用公开图形接口开窗、刷新及收键鼠。QEMU 验证正常交互、关闭重开及故障隔离。仍仅一个外部窗口，窗口管理/合成在内核。",
+      "era": 5
+    },
+    {
+      "version": "0.59",
+      "slug": "0-59",
+      "title": "Runtime ABI v1",
+      "summary": "C main, heap privato da 2 KiB e lettura/scrittura di piccoli file per slot sviluppatore, con isolamento dei dati.",
+      "notes_zh": "Runtime ABI v1、C `main`、可分配/回收的 2 KiB 私有堆、基本内存/字符串和整文件读写。两个开发槽各有两个 256 B 文件，使用专用数据盘；实测一次冷启与损坏回退不会串应用。",
+      "era": 5
+    },
+    {
+      "version": "0.60",
+      "slug": "0-60",
+      "title": "SDK C/C++ Alpha",
+      "summary": "SDK separabile dal kernel con librerie, CRT, header, template, esempi e strumenti Linux x86-64 verificati.",
+      "notes_zh": "可与内核源码分离的 SDK Alpha：静态库、CRT、头文件、模板、C/C++ 工具、计算器和记事本、QEMU 助手及预构建镜像。Linux x86-64 的 SDK-only 构建和实跑通过。C++ 是 freestanding 子集，非完整标准库；Windows/macOS 宿主和 0.60.1 第三方独立验收未完成。",
+      "era": 5
+    },
+    {
+      "version": "0.61",
+      "slug": "0-61",
+      "title": "Più memoria e spazio privato",
+      "summary": "Heap app fino a 128 KiB e storage da 32 KiB per app, mantenendo compatibilità con percorsi precedenti.",
+      "notes_zh": "应用可按需增长到 128 KiB；验证增页清零、块复用、跨页数据、退出回收并保留旧 2 KiB ABI。私有存储扩容到每应用 8×4 KiB、32 KiB，支持偏移读写、替换、追加和大小查询；保留旧 256 B 路径和扇区。QEMU 验证两个应用写满、冷启及损坏回退；宿主还覆盖了九个写入中断点。",
+      "era": 5
+    },
+    {
+      "version": "0.62",
+      "slug": "0-62",
+      "title": "Pacchetti ZAPP Alpha",
+      "summary": "Manifest, ELF, risorse, icone e checksum in pacchetti ZIP vincolati; la preparazione avviene lato host.",
+      "notes_zh": "ZAPP Alpha：以受限 ZIP 包装 manifest、ELF、图标、资源及校验清单；宿主 SDK 显式批准包哈希和存储权限，生成只读开发盘。客体显示名称、ID、版本和原生 8×8 图标。此前的**宿主暂存**路径验证同 ID 升级保留已绑定存档、拒绝错误卷/裸 ELF；这不等于 0.63 管理器已能迁移存档。",
+      "era": 5
+    },
+    {
+      "version": "0.62.1",
+      "slug": "0-62-1",
+      "title": "Informazioni su questo sistema",
+      "summary": "La sezione About mostra dati reali del sistema virtuale: CPU, core attivi, RAM gestibile, disco e uptime.",
+      "notes_zh": "System Identity Update：F5 → Settings → About。棱光羽、蓝紫品牌卡和大版本号；CPUID 处理器、在线逻辑核、可管理 RAM、ATA 识别到的应用数据盘、PIT 运行时间。QEMU 实测 64 MiB/1 vCPU 显示 61 MiB、无盘；256 MiB/4 vCPU 显示 253 MiB、8 MiB 盘，运行时间会刷新。这里不是宿主硬件信息。",
+      "era": 5
+    },
+    {
+      "version": "0.63",
+      "slug": "0-63",
+      "title": "Application Manager Alpha",
+      "summary": "Installazione, aggiornamento e disinstallazione offline da Terminal, con stato persistente dopo riavvii e recupero delle copie danneggiate.",
+      "notes_zh": "Application Manager Alpha：客体 Terminal 完成离线安装、启动、同 ID 的升版更新和卸载。只读 Inbox 与专用持久安装卷分离；安装使用双记录写入、回读验证和冷启恢复。禁止降级及同版本更新，运行中的托管应用需先关闭再更新/卸载。仅一个安装槽，只接收不申请私有存储的应用。没有 GUI、商店、任意客体 ZIP 导入或发布者签名。",
+      "era": 5
+    }
+  ],
+  "browser": [
+    {
+      "version": "0.01",
+      "slug": "0-01",
+      "title": "Browser indipendente in Ring 3",
+      "summary": "Browser.zapp come app ELF64 separata, con tre pagine locali e navigazione da tastiera.",
+      "notes_zh": "独立 Ring 3 ELF64 + Browser.zapp。三个内置离线页；地址/关键词栏，键盘前进、后退、刷新、主页。独立故障夹具验证浏览器退出后桌面照常，正式包不含故障命令。"
+    },
+    {
+      "version": "0.02",
+      "slug": "0-02",
+      "title": "Navigazione HTML locale",
+      "summary": "Toolbar cliccabile, quattro documenti locali e parsing basilare di HTML, senza CSS, JavaScript o rete.",
+      "notes_zh": "宽屏 576×316、紧凑 432×284；真正可点的工具栏、首页卡片、键盘地址栏、四份本地 HTML。基础解析覆盖标题、段落、列表项、&amp;；支持鼠标抬起才确认、拖离取消。没有 CSS、JS、任意本地路径或网络。由系统提供通用 Surface 2，不把浏览器代码写进内核。"
+    },
+    {
+      "version": "0.03",
+      "slug": "0-03",
+      "title": "ZWE CSS Alpha",
+      "summary": "CSS limitato ma effettivo: selettori, ereditarietà, colori, bordi, box model e layout base, verificati in QEMU.",
+      "notes_zh": "ZWE CSS Alpha：同一 DOM 应用两套 CSS；支持标签、类、ID 选择器，基础优先级/继承、文字、背景、边框与圆角、尺寸/盒模型、基本块级/行内布局和换行。字号目前两档，斜体为近似。实际 QEMU 对照同文档 A/B；另做只改 CSS 宽度的变体，盒宽 296→313 px，左边界 x=41 不变。不是完整 CSS 兼容；无 Flexbox、Grid、动画、JS、网络或实时编辑器。独立包使用配套 UI 预览镜像，OS 0.63 也已验证装好并启动 0.03。"
+    }
+  ]
+}
